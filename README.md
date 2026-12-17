@@ -12,6 +12,14 @@ python3 -B verify_n8n_starter.py
 
 [Open the guide](https://api429.com/integrations/n8n?utm_source=github&utm_medium=readme&utm_campaign=n8n-api429-workflow-starter&utm_content=quickstart)
 
+## Route a sample support ticket
+
+Import [support-ticket.json](public/examples/support-ticket.json) as an inactive workflow. It contains a fictional invoice question. To test locally, run `node test-routing.cjs` before connecting credentials.
+
+In the API429 Chat node, select a Header Auth credential with name `Authorization` and value `Bearer YOUR_API429_KEY`. Keep the actual key in n8n credentials. Execute manually once. The model call is billable. The expected output is `{"queue":"billing"}`. No ticket is sent to another service.
+
+A timeout after 30 seconds, incomplete reply, malformed JSON or unknown queue stops the workflow. Check usage and review the ticket manually before retrying.
+
 **Подключение нейросетей в n8n через API429** / **n8n AI Workflow Starter with API429 Gateway**
 
 Self-contained reference pack for importing **n8n** workflow JSON templates (`api429-n8n-chat-completions.json` and `api429-n8n-chat-completions.en.json`) against the **API429** OpenAI-compatible gateway (`https://gateway.api429.com/v1`).
@@ -79,5 +87,5 @@ Both templates ship with:
 Run the bundled Python 3.10+ stdlib validator to verify both n8n JSON templates (`public/examples/api429-n8n-chat-completions.json` and `public/examples/api429-n8n-chat-completions.en.json`), check credential hygiene, verify token rates (`gemini-3.8-flash` at `$0.225/$1.125`, `gpt-6.1-sol` at `$0.60/$3.00`, `claude-sonnet-5-5` at `$0.60/$3.00`), and test `Retry-After` + `finish_reason == "stop"` packet validation with **zero network calls**:
 
 ```bash
-python3 -B docs/seo/github-packs/n8n-api429-workflow-starter/verify_n8n_starter.py
+python3 -B verify_n8n_starter.py
 ```

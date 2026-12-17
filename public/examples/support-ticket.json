@@ -1,0 +1,80 @@
+{
+  "name": "API429 support ticket routing (manual demo)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "714a40c3-ec65-44c9-b90a-270ad0aa0c9c",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gateway.api429.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"model\": \"gemini-3.8-flash\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Classify this support ticket. Return only a JSON object with one field queue. Allowed values: billing, technical, other.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"My invoice is missing the company name.\"\n    }\n  ],\n  \"max_tokens\": 256,\n  \"stream\": false\n}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "286f236b-773d-4793-84d5-2df08744d9eb",
+      "name": "API429 Chat",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        280,
+        0
+      ]
+    },
+    {
+      "id": "350e294c-1de9-4b47-a929-98207db42373",
+      "name": "Validate queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const choices = $input.first().json.choices;\nif (!Array.isArray(choices) || choices.length !== 1 || choices[0]?.finish_reason !== 'stop') {\n  throw new Error('Incomplete completion. Review manually.');\n}\nlet result;\ntry {\n  result = JSON.parse(choices[0].message.content);\n} catch {\n  throw new Error('Invalid JSON. Review manually.');\n}\nif (!result || Object.keys(result).length !== 1 || !['billing', 'technical', 'other'].includes(result.queue)) {\n  throw new Error('Unexpected queue. Review manually.');\n}\nreturn [{ json: { queue: result.queue } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "API429 Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API429 Chat": {
+      "main": [
+        [
+          {
+            "node": "Validate queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
