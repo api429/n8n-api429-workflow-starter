@@ -1,16 +1,36 @@
 # n8n + API429 Workflow Starter Pack (`POST /v1/chat/completions`)
 
+## Try it offline
+
+Check both language templates and the completion guard before importing into n8n.
+
+```sh
+python3 -B verify_n8n_starter.py
+```
+
+![Excerpt from the offline run](offline-preview.png)
+
+[Open the guide](https://api429.com/integrations/n8n?utm_source=github&utm_medium=readme&utm_campaign=n8n-api429-workflow-starter&utm_content=quickstart)
+
+## Route a sample support ticket
+
+Import [support-ticket.json](public/examples/support-ticket.json) as an inactive workflow. It contains a fictional invoice question. To test locally, run `node test-routing.cjs` before connecting credentials.
+
+In the API429 Chat node, select a Header Auth credential with name `Authorization` and value `Bearer YOUR_API429_KEY`. Keep the actual key in n8n credentials. Execute manually once. The model call is billable. The expected output is `{"queue":"billing"}`. No ticket is sent to another service.
+
+A timeout after 30 seconds, incomplete reply, malformed JSON or unknown queue stops the workflow. Check usage and review the ticket manually before retrying.
+
 **Подключение нейросетей в n8n через API429** / **n8n AI Workflow Starter with API429 Gateway**
 
 Self-contained reference pack for importing **n8n** workflow JSON templates (`api429-n8n-chat-completions.json` and `api429-n8n-chat-completions.en.json`) against the **API429** OpenAI-compatible gateway (`https://gateway.api429.com/v1`).
 
 ## Canonical Links & Documentation
 
-- **RU n8n Integration Guide:** [https://api429.com/integrations/n8n](https://api429.com/integrations/n8n)
-- **EN n8n Integration Guide:** [https://api429.com/en/integrations/n8n](https://api429.com/en/integrations/n8n)
-- **n8n & Make Automation Playbook (RU):** [https://api429.com/blog/gemini-3-1-pro-n8n-make-automation-2026](https://api429.com/blog/gemini-3-1-pro-n8n-make-automation-2026)
-- **Pricing & Token Calculator:** [https://api429.com/pricing](https://api429.com/pricing)
-- **Model Catalog:** [https://api429.com/models](https://api429.com/models)
+- **RU n8n Integration Guide:** [https://api429.com/integrations/n8n](https://api429.com/integrations/n8n?utm_source=github&utm_medium=readme&utm_campaign=n8n-api429-workflow-starter&utm_content=guide)
+- **EN n8n Integration Guide:** [https://api429.com/en/integrations/n8n](https://api429.com/en/integrations/n8n?utm_source=github&utm_medium=readme&utm_campaign=n8n-api429-workflow-starter&utm_content=guide)
+- **n8n & Make Automation Playbook (RU):** [https://api429.com/blog/gemini-3-1-pro-n8n-make-automation-2026](https://api429.com/blog/gemini-3-1-pro-n8n-make-automation-2026?utm_source=github&utm_medium=readme&utm_campaign=n8n-api429-workflow-starter&utm_content=guide)
+- **Pricing & Token Calculator:** [https://api429.com/pricing](https://api429.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=n8n-api429-workflow-starter&utm_content=guide)
+- **Model Catalog:** [https://api429.com/models](https://api429.com/models?utm_source=github&utm_medium=readme&utm_campaign=n8n-api429-workflow-starter&utm_content=guide)
 
 ---
 
@@ -67,5 +87,5 @@ Both templates ship with:
 Run the bundled Python 3.10+ stdlib validator to verify both n8n JSON templates (`public/examples/api429-n8n-chat-completions.json` and `public/examples/api429-n8n-chat-completions.en.json`), check credential hygiene, verify token rates (`gemini-3.8-flash` at `$0.225/$1.125`, `gpt-6.1-sol` at `$0.60/$3.00`, `claude-sonnet-5-5` at `$0.60/$3.00`), and test `Retry-After` + `finish_reason == "stop"` packet validation with **zero network calls**:
 
 ```bash
-python3 -B docs/seo/github-packs/n8n-api429-workflow-starter/verify_n8n_starter.py
+python3 -B verify_n8n_starter.py
 ```
