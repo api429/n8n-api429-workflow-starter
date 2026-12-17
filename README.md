@@ -1,16 +1,28 @@
 # n8n + API429 Workflow Starter Pack (`POST /v1/chat/completions`)
 
+## Try it offline
+
+Check both language templates and the completion guard before importing into n8n.
+
+```sh
+python3 -B verify_n8n_starter.py
+```
+
+![Excerpt from the offline run](offline-preview.png)
+
+[Open the guide](https://api429.com/integrations/n8n?utm_source=github&utm_medium=readme&utm_campaign=n8n-api429-workflow-starter&utm_content=quickstart)
+
 **Подключение нейросетей в n8n через API429** / **n8n AI Workflow Starter with API429 Gateway**
 
 Self-contained reference pack for importing **n8n** workflow JSON templates (`api429-n8n-chat-completions.json` and `api429-n8n-chat-completions.en.json`) against the **API429** OpenAI-compatible gateway (`https://gateway.api429.com/v1`).
 
 ## Canonical Links & Documentation
 
-- **RU n8n Integration Guide:** [https://api429.com/integrations/n8n](https://api429.com/integrations/n8n)
-- **EN n8n Integration Guide:** [https://api429.com/en/integrations/n8n](https://api429.com/en/integrations/n8n)
-- **n8n & Make Automation Playbook (RU):** [https://api429.com/blog/gemini-3-1-pro-n8n-make-automation-2026](https://api429.com/blog/gemini-3-1-pro-n8n-make-automation-2026)
-- **Pricing & Token Calculator:** [https://api429.com/pricing](https://api429.com/pricing)
-- **Model Catalog:** [https://api429.com/models](https://api429.com/models)
+- **RU n8n Integration Guide:** [https://api429.com/integrations/n8n](https://api429.com/integrations/n8n?utm_source=github&utm_medium=readme&utm_campaign=n8n-api429-workflow-starter&utm_content=guide)
+- **EN n8n Integration Guide:** [https://api429.com/en/integrations/n8n](https://api429.com/en/integrations/n8n?utm_source=github&utm_medium=readme&utm_campaign=n8n-api429-workflow-starter&utm_content=guide)
+- **n8n & Make Automation Playbook (RU):** [https://api429.com/blog/gemini-3-1-pro-n8n-make-automation-2026](https://api429.com/blog/gemini-3-1-pro-n8n-make-automation-2026?utm_source=github&utm_medium=readme&utm_campaign=n8n-api429-workflow-starter&utm_content=guide)
+- **Pricing & Token Calculator:** [https://api429.com/pricing](https://api429.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=n8n-api429-workflow-starter&utm_content=guide)
+- **Model Catalog:** [https://api429.com/models](https://api429.com/models?utm_source=github&utm_medium=readme&utm_campaign=n8n-api429-workflow-starter&utm_content=guide)
 
 ---
 

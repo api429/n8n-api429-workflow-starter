@@ -19,7 +19,7 @@ from pathlib import Path
 import re
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
+REPO_ROOT = Path(__file__).resolve().parent
 RU_WORKFLOW_PATH = REPO_ROOT / "public/examples/api429-n8n-chat-completions.json"
 EN_WORKFLOW_PATH = REPO_ROOT / "public/examples/api429-n8n-chat-completions.en.json"
 
